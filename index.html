@@ -1,59 +1,106 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Public Marketplace | Protocol 01</title>
+    <title>SACIPHUB | Global Agri-Bazaar</title>
     <style>
-        :root { --primary-green: #005a32; --dark-slate: #1a1f24; --light-bg: #f4f6f8; }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-        body { background-color: var(--light-bg); display: flex; flex-direction: column; min-height: 100vh; }
-        
-        .top-nav { background-color: var(--dark-slate); padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; }
-        .back-btn { color: #fff; text-decoration: none; font-size: 14px; border: 1px solid #444; padding: 6px 12px; border-radius: 4px; }
-        .nav-title { color: var(--primary-green); font-weight: bold; }
+        :root {
+            --bg-dark: #070907;
+            --panel: #0d120d;
+            --text: #cccccc;
+            --border: #1b261b;
+            --agri-green: #4caf50;
+            --soil: #8d6e63;
+            --crypto-blue: #00bcd4;
+        }
 
-        .retail-banner { background: var(--primary-green); color: #fff; text-align: center; padding: 30px 5%; }
-        .retail-banner h1 { font-size: 22px; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Courier New', Courier, monospace; }
+        body { background-color: var(--bg-dark); color: var(--text); padding: 0 0 40px 0; font-size: 12px; }
+
+        /* OMNI-NODE NAVIGATION MATRIX */
+        .omni-nav { background: #000; border-bottom: 2px solid var(--agri-green); padding: 10px 20px; display: flex; justify-content: center; gap: 20px; font-size: 10px; text-transform: uppercase; font-weight: bold; position: sticky; top: 0; z-index: 1000; }
+        .omni-nav a { color: #8892b0; text-decoration: none; transition: 0.3s; padding: 5px 10px; }
+        .omni-nav a:hover { color: #fff; background: #111; }
+        .omni-nav a.active { color: var(--agri-green); border-bottom: 2px solid var(--agri-green); }
+
+        .container { max-width: 1000px; margin: 20px auto; padding: 0 20px; }
         
-        .store-list { flex-grow: 1; padding: 30px 5%; max-width: 900px; margin: 0 auto; width: 100%; display: flex; flex-direction: column; gap: 15px; }
-        .store-item { background: #fff; padding: 20px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
-        .store-info h4 { color: var(--dark-slate); font-size: 18px; }
-        .store-info span { font-size: 13px; color: #888; text-transform: uppercase; }
+        .agri-header { text-align: center; margin-bottom: 30px; padding: 30px; background: url('data:image/svg+xml;utf8,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="%230d120d"/><path d="M0 100 L50 50 L100 100 Z" fill="%23131c13"/></svg>') var(--panel); border-bottom: 3px solid var(--agri-green); }
+        .agri-header h1 { color: #fff; text-transform: uppercase; letter-spacing: 2px; font-size: 20px; margin-bottom: 10px; }
+        .agri-header p { color: var(--soil); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; font-weight: bold; }
+
+        .manifesto { background: #000; border-left: 3px solid var(--agri-green); padding: 20px; font-size: 11px; line-height: 1.6; color: #a0aabf; margin-bottom: 30px; }
+        .manifesto strong { color: #fff; }
+
+        .commodity-board { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .commodity-board th { background: #0a0e0a; color: var(--agri-green); text-align: left; padding: 15px; text-transform: uppercase; font-size: 10px; border-bottom: 1px solid var(--border); }
+        .commodity-board td { padding: 15px; border-bottom: 1px solid var(--border); color: #e0e0e0; }
+        .commodity-board tr:hover td { background: #111811; }
         
-        .visit-btn { background: var(--dark-slate); color: #fff; padding: 8px 16px; text-decoration: none; border-radius: 4px; font-size: 13px; font-weight: bold; }
-        
-        footer { text-align: center; padding: 20px; font-size: 12px; color: #888; }
-        @media (max-width: 500px) { .store-item { flex-direction: column; align-items: flex-start; gap: 10px; } }
+        .origin-tag { background: #1a1a1a; border: 1px solid #333; padding: 3px 6px; font-size: 9px; color: var(--soil); border-radius: 2px; }
+        .yield-status { color: var(--agri-green); font-weight: bold; font-size: 10px; }
     </style>
 </head>
 <body>
-    <div class="top-nav">
-        <a href="https://protocolx.one" class="back-btn">← Main Hub</a>
-        <div class="nav-title">INDEPENDENT RETAIL</div>
+
+    <!-- The Historical Chain Navigation -->
+    <nav class="omni-nav">
+        <a href="https://protocolx.one">Gateway [01]</a>
+        <a href="https://vci.protocolx.one">Command (VCI) [02]</a>
+        <a href="https://market.protocolx.one">Institutional Market [03]</a>
+        <a href="https://ourmarketplace.protocolx.one" class="active">Global Agri-Bazaar [04]</a>
+    </nav>
+
+    <div class="container">
+        <div class="agri-header">
+            <h1>The Global Agri-Bazaar</h1>
+            <p>Local Soil. Global Yield. Sovereign Capital.</p>
+        </div>
+
+        <div class="manifesto">
+            <strong>DEFEATING EXPLOITATION THROUGH DIRECT PROTOCOL:</strong> 
+            The active man, the great farmer, and the strength of the early generations have long been forced into exploitative economic slavery by foreign knowledge and corrupt middlemen. The SACIPHUB Protocol ends this. Here, local agricultural produce interfaces directly with the Cyber Global Economy. The yield is cryptographically secured, the labor is honored, and the capital returns directly to the soil.
+        </div>
+
+        <table class="commodity-board">
+            <thead>
+                <tr>
+                    <th>Agri-Commodity</th>
+                    <th>Origin Node</th>
+                    <th>Export Tonnage (Available)</th>
+                    <th>RTC Verification</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Premium Cocoa Beans</strong> (Sun-dried)</td>
+                    <td><span class="origin-tag">SW-NG-OSG</span></td>
+                    <td>200 Metric Tons</td>
+                    <td class="yield-status">VCI CLEARED FOR EXPORT</td>
+                </tr>
+                <tr>
+                    <td><strong>Raw Cashew Nuts</strong> (W240 Grade)</td>
+                    <td><span class="origin-tag">NC-NG-KOG</span></td>
+                    <td>150 Metric Tons</td>
+                    <td class="yield-status">VCI CLEARED FOR EXPORT</td>
+                </tr>
+                <tr>
+                    <td><strong>Sorghum</strong> (Industrial Grade)</td>
+                    <td><span class="origin-tag">NW-NG-KNO</span></td>
+                    <td>500 Metric Tons</td>
+                    <td class="yield-status">VCI CLEARED FOR EXPORT</td>
+                </tr>
+                <tr>
+                    <td><strong>Processed Cassava Flour</strong> (HQCF)</td>
+                    <td><span class="origin-tag">SW-NG-OYO</span></td>
+                    <td>75 Metric Tons</td>
+                    <td class="yield-status">VCI CLEARED FOR EXPORT</td>
+                </tr>
+            </tbody>
+        </table>
     </div>
 
-    <div class="retail-banner">
-        <h1>Registered Local Storefronts</h1>
-        <p style="font-size: 14px; opacity: 0.9; margin-top: 5px;">Verified by Protocol 01 VCI Standard</p>
-    </div>
-
-    <div class="store-list">
-        <div class="store-item">
-            <div class="store-info">
-                <h4>Old Garage Technical Supplies</h4>
-                <span>ID: VCI-8832 | Status: Active</span>
-            </div>
-            <a href="#" class="visit-btn">Enter Store</a>
-        </div>
-        <div class="store-item">
-            <div class="store-info">
-                <h4>Ayegbaju Electronics Hub</h4>
-                <span>ID: VCI-9014 | Status: Active</span>
-            </div>
-            <a href="#" class="visit-btn">Enter Store</a>
-        </div>
-    </div>
-    <footer>&copy; 2026 R.A.C.E. LLC. Public Retail Architecture.</footer>
 </body>
 </html>
